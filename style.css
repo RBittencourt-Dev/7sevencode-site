@@ -40,8 +40,8 @@
 
   /* Raios — tamanhos diferentes por hierarquia, não um só pra tudo */
   --raio-p: 8px; /* botões, campos */
-  --raio-m: 14px; /* imagens, cards */
-  --raio-g: 24px; /* blocos grandes */
+  --raio-m: 10px; /* imagens, cards */
+  --raio-g: 12px; /* blocos grandes */
 
   /* Layout */
   --largura: 1200px;
@@ -324,7 +324,7 @@ main {
   height: 720px;
   right: -160px;
   top: -120px;
-  background: radial-gradient(circle, rgba(4, 121, 218, 0.22), transparent 62%);
+  background: none;
   pointer-events: none;
 }
 
@@ -488,10 +488,8 @@ h1 {
 }
 
 .sobre-processo {
-  padding: clamp(1.6rem, 3vw, 2.2rem);
-  background: var(--fundo-2);
-  border: 1px solid var(--linha-suave);
-  border-radius: var(--raio-g);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--linha);
 }
 
 .sobre-processo h3 {
@@ -655,37 +653,26 @@ h1 {
    .dev > .dev-foto + h4 + p + .dev-cargo. Não mude esses nomes sem mudar lá. */
 /* Título centralizado, alinhado com os cards */
 #devs .secao-cabecalho {
-  margin-inline: auto;
-  text-align: center;
+  text-align: left;
 }
 
 .devs-lista {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2.5rem 2rem;
+  border-top: 1px solid var(--linha);
+  padding-top: 2rem;
 }
 
 .dev {
-  flex: 1 1 260px;
-  max-width: 320px;
-  padding: clamp(1.75rem, 3vw, 2.5rem) 1.5rem;
-  background: var(--fundo-2);
-  border: 1px solid var(--linha-suave);
-  border-radius: var(--raio-g);
-  text-align: center;
-  transition: border-color 0.25s ease;
-}
-
-.dev:hover {
-  border-color: var(--linha);
+  text-align: left;
 }
 
 .dev-foto {
-  width: min(180px, 60vw);
-  height: min(180px, 60vw);
-  margin-inline: auto;
-  border-radius: 50%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--raio-m);
   object-fit: cover;
   object-position: center 25%;
   border: 1px solid var(--linha);
@@ -693,7 +680,7 @@ h1 {
 }
 
 .dev h4 {
-  margin-top: 1.4rem;
+  margin-top: 1rem;
   font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -707,10 +694,9 @@ h1 {
 
 .dev-cargo {
   display: inline-block;
-  margin-top: 0.9rem;
-  padding: 0.2rem 0.8rem;
-  border: 1px solid var(--linha);
-  border-radius: 999px;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
   color: var(--azul-claro);
   font-size: 0.85rem;
   font-weight: 500;
@@ -793,9 +779,7 @@ h1 {
   position: relative;
   overflow: hidden;
   padding: clamp(2.5rem, 6vw, 5rem);
-  background:
-    radial-gradient(ellipse 60% 90% at 100% 50%, rgba(4, 121, 218, 0.18), transparent 70%),
-    var(--superficie);
+  background: var(--fundo-2);
   border: 1px solid var(--linha);
   border-radius: var(--raio-g);
 }
@@ -980,8 +964,8 @@ summary:focus-visible {
 /* Seções surgem ao rolar (o script.js coloca a classe .visivel).
    Movimento curto (16px): elegante, não chama mais atenção que o conteúdo. */
 .surgir-ao-scroll {
-  opacity: 0;
-  transform: translateY(16px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
