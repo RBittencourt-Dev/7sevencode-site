@@ -1433,3 +1433,126 @@ summary:focus-visible {
     color: var(--texto-3);
   }
 }
+/* ============================================================
+   MOCKUP DE PROJETO (13/12/2026): iPhone + notebook montados em CSS a partir
+   de dois prints. O MESMO bloco existe no painel (app/globals.css) e no site
+   (style.css): mudou um, muda o outro. Medidas numa tela de 1560×878; a
+   unidade --u é 1/1560 da largura, então o desenho escala junto com o card.
+   ============================================================ */
+.mockup {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #1f2121;
+}
+.mockup * { box-sizing: border-box; }
+.mockup .mk-celular,
+.mockup .mk-notebook { --u: calc(100cqw / 1560); position: absolute; }
+.mockup .mk-celular {
+  left: calc(196 * var(--u));
+  top: calc(104 * var(--u));
+  width: calc(328 * var(--u));
+  height: calc(672 * var(--u));
+  padding: calc(12 * var(--u));
+  border-radius: calc(52 * var(--u));
+  background: #0b0c0d;
+  box-shadow: 0 0 0 calc(2 * var(--u)) #5d6062, 0 0 0 calc(5 * var(--u)) #1a1b1c, 0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+.mockup .mk-celular::before,
+.mockup .mk-celular::after {
+  content: "";
+  position: absolute;
+  width: calc(4 * var(--u));
+  border-radius: 2px;
+  background: #4a4d4f;
+}
+.mockup .mk-celular::before { left: calc(-7 * var(--u)); top: calc(205 * var(--u)); height: calc(62 * var(--u)); box-shadow: 0 calc(75 * var(--u)) 0 #4a4d4f, 0 calc(-55 * var(--u)) 0 #4a4d4f; }
+.mockup .mk-celular::after { right: calc(-7 * var(--u)); top: calc(190 * var(--u)); height: calc(86 * var(--u)); }
+.mockup .mk-celular .mk-tela {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(41 * var(--u));
+  background: var(--mk-cor, #ffffff);
+}
+.mockup .mk-celular .mk-tela::before {
+  content: "";
+  flex: none;
+  height: calc(44 * var(--u));
+}
+.mockup .mk-celular .mk-tela::after {
+  content: "";
+  position: absolute;
+  top: calc(12 * var(--u));
+  left: 50%;
+  width: calc(96 * var(--u));
+  height: calc(27 * var(--u));
+  transform: translateX(-50%);
+  border-radius: calc(20 * var(--u));
+  background: #000;
+}
+.mockup .mk-notebook {
+  left: calc(672 * var(--u));
+  top: calc(308 * var(--u));
+  width: calc(664 * var(--u));
+  height: calc(430 * var(--u));
+  padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(16 * var(--u)) calc(16 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
+  background: #0b0c0d;
+  box-shadow: 0 0 0 calc(2 * var(--u)) #5d6062;
+}
+.mockup .mk-notebook .mk-tela {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(4 * var(--u));
+  background: #fff;
+}
+.mockup .mk-notebook::before {
+  content: "";
+  position: absolute;
+  left: calc(-108 * var(--u));
+  top: calc(430 * var(--u));
+  width: calc(880 * var(--u));
+  height: calc(16 * var(--u));
+  border-radius: 2px 2px calc(14 * var(--u)) calc(14 * var(--u));
+  background: radial-gradient(calc(60 * var(--u)) calc(7 * var(--u)) at 50% 0, #9a9da0 98%, transparent 100%), linear-gradient(#c9ccce, #8d9093 60%, #55585a);
+}
+.mockup .mk-notebook::after {
+  content: "";
+  position: absolute;
+  left: calc(-60 * var(--u));
+  top: calc(446 * var(--u));
+  width: calc(784 * var(--u));
+  height: calc(20 * var(--u));
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45), transparent 70%);
+}
+.mockup .mk-tela img {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--mk-pos, 0%);
+}
+.mockup .mk-vazio {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #8a8f98;
+  font-size: calc(22 * var(--u));
+  text-align: center;
+  background: #2a2d33;
+}
+/* O mockup ocupa o lugar da imagem pronta e ganha o mesmo zoom no hover. */
+.projeto-image .mockup { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) {
+  .projeto:hover .projeto-image .mockup { transform: scale(1.025); }
+}

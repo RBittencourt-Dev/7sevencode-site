@@ -169,6 +169,107 @@ secoes.forEach((sec) => vigiaSecao.observe(sec));
 })();
 
 /* ============================================================
+   PROJETOS DO PAINEL (13/12/2026)
+
+   A seção Projetos também é escrita no painel (Operação › Projetos), e não
+   aqui. Mesmo esquema da Equipe: a chave publishable só alcança a VIEW
+   `sv_projetos_publicos` (o que está marcado "no site"), e se nada vier os
+   cards escritos no index.html ficam na tela.
+
+   Com os dois prints (celular e PC), o card monta o mockup em CSS (.mockup
+   no style.css, cópia fiel do painel). Sem eles, usa a imagem pronta.
+   ============================================================ */
+
+(function projetosDoPainel() {
+  var lista = document.querySelector("[data-projetos]");
+  if (!lista) return;
+
+  var URL_BASE = "https://bepqsgynsuipgpuolzjo.supabase.co";
+  var CHAVE = "sb_publishable_Zv1BzllCxVUiS0alqFsnRA_nelpleND";
+  var consulta =
+    "/rest/v1/sv_projetos_publicos?select=nome,tipo,descricao,link,rotulo_privado,print_celular,print_pc,pos_celular,pos_pc,cor_celular,imagem_pronta&order=ordem";
+
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Só endereço https vira src/href: o texto vem do banco, e um
+  // "javascript:" num link seria código rodando no site.
+  function https(u) {
+    return typeof u === "string" && /^https:\/\//i.test(u) ? esc(u) : "";
+  }
+  function pos(n) {
+    n = Number(n);
+    return isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 0;
+  }
+  function cor(c) {
+    return /^#[0-9a-f]{6}$/i.test(c || "") ? c : "#ffffff";
+  }
+  function host(u) {
+    try {
+      return new URL(u).host.replace(/^www\./, "");
+    } catch (e) {
+      return u;
+    }
+  }
+
+  function imagem(p) {
+    var cel = https(p.print_celular);
+    var pc = https(p.print_pc);
+    var nome = esc(p.nome);
+    if (cel && pc) {
+      return (
+        '<div class="mockup" role="img" aria-label="Telas de ' + nome + ' no celular e no computador">' +
+        '<div class="mk-celular"><div class="mk-tela" style="--mk-cor:' + cor(p.cor_celular) + '">' +
+        '<img src="' + cel + '" alt="" loading="lazy" style="--mk-pos:' + pos(p.pos_celular) + '%" /></div></div>' +
+        '<div class="mk-notebook"><div class="mk-tela">' +
+        '<img src="' + pc + '" alt="" loading="lazy" style="--mk-pos:' + pos(p.pos_pc) + '%" /></div></div>' +
+        "</div>"
+      );
+    }
+    var pronta = https(p.imagem_pronta);
+    if (!pronta) return "";
+    return '<img src="' + pronta + '" alt="' + nome + '" width="780" height="440" loading="lazy" />';
+  }
+
+  fetch(URL_BASE + consulta, {
+    headers: { apikey: CHAVE, Authorization: "Bearer " + CHAVE },
+  })
+    .then(function (r) {
+      return r.ok ? r.json() : null;
+    })
+    .then(function (projetos) {
+      if (!Array.isArray(projetos) || projetos.length === 0) return;
+
+      lista.innerHTML = projetos
+        .map(function (p) {
+          var img = imagem(p);
+          if (!img) return "";
+          var link = https(p.link);
+          return (
+            '<article class="projeto">' +
+            '<div class="projeto-image">' + img + "</div>" +
+            '<div class="projeto-content">' +
+            (p.tipo ? '<span class="projeto-tipo">' + esc(p.tipo) + "</span>" : "") +
+            "<h3>" + esc(p.nome) + "</h3>" +
+            (p.descricao ? "<p>" + esc(p.descricao) + "</p>" : "") +
+            (link
+              ? '<a class="projeto-link" href="' + link + '" target="_blank" rel="noopener noreferrer">Visitar ' + esc(host(p.link)) + "</a>"
+              : p.rotulo_privado
+                ? '<span class="projeto-privado">' + esc(p.rotulo_privado) + "</span>"
+                : "") +
+            "</div></article>"
+          );
+        })
+        .join("");
+    })
+    .catch(function () {
+      // Silêncio de propósito: os cards de reserva já estão na tela.
+    });
+})();
+
+/* ============================================================
    O BOTÃO "ENTRAR" SABE ONDE ELE ESTÁ
 
    O painel mora em painel.7sevencode.com.br quando publicado, e em
